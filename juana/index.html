@@ -106,6 +106,10 @@
         }
     </script>
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
@@ -116,8 +120,78 @@
         }
 
         .clinical-shadow {
-            box-shadow: 0 4px 20px rgba(0, 74, 153, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 74, 153, 0.12);
+            transition: all 0.3s ease;
         }
+
+        .clinical-shadow:hover {
+            box-shadow: 0 15px 40px rgba(0, 74, 153, 0.2);
+            transform: translateY(-4px);
+        }
+
+        /* Modern button styling and hover animation */
+        .btn-modern {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        
+        .btn-modern::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.5s ease-out;
+        }
+        
+        .btn-modern:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 52, 111, 0.3);
+        }
+
+        .btn-modern:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Nav link hover */
+        .nav-link {
+            position: relative;
+            display: inline-block;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #00346f;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
     </style>
 </head>
 
@@ -127,17 +201,17 @@
         <nav class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-16">
             <!-- Navigation Links -->
             <div class="flex items-center gap-8 h-full">
-                <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md hover:text-primary transition-colors"
+                <a class="nav-link active text-primary font-bold font-body-md text-body-md transition-colors"
                     href="#home">Home</a>
-                <a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors"
+                <a class="nav-link text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors"
                     href="#nosotros">Sobre Nosotros</a>
-                <a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors"
+                <a class="nav-link text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors"
                     href="#ubicacion">Ubicación</a>
             </div>
             <!-- Primary Action -->
             <div>
                 <button
-                    class="bg-primary text-on-primary px-6 py-2.5 rounded hover:bg-primary-container transition-all font-label-md text-label-md uppercase tracking-wide">
+                    class="btn-modern bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md uppercase tracking-wide shadow-md">
                     Sacar Turno
                 </button>
             </div>
@@ -146,10 +220,10 @@
     <main>
         <!-- Hero Section -->
         <section
-            class="relative overflow-hidden pt-12 pb-24 md:pt-24 md:pb-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
+            class="relative overflow-hidden pt-12 pb-24 md:pt-24 md:pb-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-gradient-to-b from-surface to-surface-container-low rounded-b-3xl"
             id="home">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
-                <div class="lg:col-span-6 z-10">
+                <div class="lg:col-span-6 z-10 fade-in-up">
                     <span
                         class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded mb-6 uppercase tracking-wider">Profesionalismo
                         & Precisión</span>
@@ -163,28 +237,25 @@
                     </p>
                     <div class="flex flex-wrap gap-4">
                         <button
-                            class="bg-primary text-on-primary px-8 py-4 rounded-lg font-headline-md text-headline-md flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-all clinical-shadow">
+                            class="btn-modern bg-primary text-on-primary px-8 py-4 rounded-full font-headline-md text-headline-md flex items-center gap-3 shadow-lg">
                             Sacar turno
                             <span class="material-symbols-outlined">calendar_month</span>
                         </button>
                     </div>
                 </div>
                 <!-- Hero Placeholder -->
-                <div class="lg:col-span-6 relative h-[400px] md:h-[500px]">
+                <div class="lg:col-span-6 relative h-[400px] md:h-[500px] fade-in-up delay-200">
                     <div
-                        class="absolute inset-0 bg-surface-container-high border-2 border-dashed border-outline-variant rounded-xl flex items-center justify-center overflow-hidden">
-                        <div class="text-center p-8">
-                            <span class="material-symbols-outlined text-outline text-6xl mb-4">science</span>
-                            <p class="text-outline font-body-sm text-body-sm italic">Área reservada para imagen
-                                institucional (Laboratorio/Equipamiento)</p>
-                        </div>
+                        class="absolute inset-0 rounded-2xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition-transform duration-500">
+                        <img src="images/hero.png" alt="Laboratorio de Análisis Clínicos" class="w-full h-full object-cover" />
                         <!-- Decorative clinical elements -->
                         <div
-                            class="absolute top-4 right-4 w-24 h-24 border-t-2 border-r-2 border-secondary-fixed opacity-50">
+                            class="absolute top-4 right-4 w-24 h-24 border-t-4 border-r-4 border-white opacity-80 rounded-tr-lg">
                         </div>
                         <div
-                            class="absolute bottom-4 left-4 w-24 h-24 border-b-2 border-l-2 border-secondary-fixed opacity-50">
+                            class="absolute bottom-4 left-4 w-24 h-24 border-b-4 border-l-4 border-white opacity-80 rounded-bl-lg">
                         </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
                     </div>
                 </div>
             </div>
@@ -196,18 +267,13 @@
                     <!-- Photo Placeholder -->
                     <div class="lg:col-span-5 order-2 lg:order-1">
                         <div
-                            class="aspect-[4/5] bg-white border border-outline-variant rounded-xl clinical-shadow p-unit relative overflow-hidden">
+                            class="aspect-[4/5] bg-white rounded-2xl clinical-shadow relative overflow-hidden group fade-in-up">
+                            <img src="images/bio.png" alt="Retrato Profesional" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
                             <div
-                                class="w-full h-full bg-surface-container-highest flex items-center justify-center border border-dashed border-outline-variant rounded-lg">
-                                <div class="text-center">
-                                    <span class="material-symbols-outlined text-outline text-6xl mb-4">person</span>
-                                    <p class="text-outline font-body-sm text-body-sm">Retrato Profesional</p>
-                                </div>
-                            </div>
-                            <div
-                                class="absolute bottom-6 left-6 right-6 bg-primary text-on-primary p-4 rounded shadow-lg">
-                                <p class="font-headline-md text-headline-md">Bioq. Juana Tapia Lamas</p>
-                                <p class="font-body-sm text-body-sm opacity-90">Matrícula Profesional 270</p>
+                                class="absolute bottom-6 left-6 right-6 text-on-primary p-4 rounded transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                                <p class="font-headline-md text-headline-md text-white drop-shadow-md">Bioq. Juana Tapia Lamas</p>
+                                <p class="font-body-sm text-body-sm text-white/90">Matrícula Profesional 270</p>
                             </div>
                         </div>
                     </div>
@@ -362,24 +428,35 @@
         </div>
     </footer>
     <script>
-        // Micro-interactions for clinical hover effects
-        document.querySelectorAll('button').forEach(button => {
-            button.addEventListener('mousedown', () => {
-                button.style.opacity = '0.8';
-                button.style.transition = 'opacity 200ms';
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
             });
-            button.addEventListener('mouseup', () => {
-                button.style.opacity = '1';
-            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
         });
 
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
+        // Highlight active nav link on scroll
+        const sections = document.querySelectorAll("section[id]");
+        window.addEventListener("scroll", () => {
+            let scrollY = window.pageYOffset;
+            sections.forEach(current => {
+                const sectionHeight = current.offsetHeight;
+                const sectionTop = current.offsetTop - 100;
+                let sectionId = current.getAttribute("id");
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    document.querySelector(".nav-link[href*=" + sectionId + "]").classList.add("active");
+                } else {
+                    document.querySelector(".nav-link[href*=" + sectionId + "]").classList.remove("active");
+                }
             });
         });
     </script>
