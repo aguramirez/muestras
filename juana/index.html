@@ -136,7 +136,7 @@
             transition: all 0.3s ease;
             transform-origin: center;
         }
-        
+
         .btn-modern::after {
             content: '';
             position: absolute;
@@ -144,11 +144,11 @@
             left: 50%;
             width: 300%;
             height: 300%;
-            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
             transform: translate(-50%, -50%) scale(0);
             transition: transform 0.5s ease-out;
         }
-        
+
         .btn-modern:hover::after {
             transform: translate(-50%, -50%) scale(1);
         }
@@ -167,6 +167,7 @@
             position: relative;
             display: inline-block;
         }
+
         .nav-link::after {
             content: '';
             position: absolute;
@@ -177,30 +178,50 @@
             background-color: #00346f;
             transition: width 0.3s ease;
         }
-        .nav-link:hover::after, .nav-link.active::after {
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
             width: 100%;
         }
-        
+
         .fade-in-up {
             animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        
+
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-        
-        .delay-100 { animation-delay: 100ms; }
-        .delay-200 { animation-delay: 200ms; }
+
+        .delay-100 {
+            animation-delay: 100ms;
+        }
+
+        .delay-200 {
+            animation-delay: 200ms;
+        }
     </style>
 </head>
 
 <body class="antialiased font-body-md text-body-md overflow-x-hidden">
     <!-- Top Navigation Bar -->
     <header class="bg-surface docked full-width top-0 border-b border-outline-variant z-50 sticky">
-        <nav class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-16">
-            <!-- Navigation Links -->
-            <div class="flex items-center gap-8 h-full">
+        <nav class="flex justify-between items-center w-full px-4 md:px-margin-desktop max-w-container-max mx-auto h-16">
+            <!-- Brand / Logo -->
+            <div class="font-headline-md text-primary font-bold flex items-center gap-2">
+                <span class="material-symbols-outlined">science</span>
+                <span class="hidden sm:inline">Bio-Clínico</span>
+            </div>
+            
+            <!-- Navigation Links (Desktop) -->
+            <div class="hidden md:flex items-center gap-8 h-full">
                 <a class="nav-link active text-primary font-bold font-body-md text-body-md transition-colors"
                     href="#home">Home</a>
                 <a class="nav-link text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors"
@@ -208,14 +229,24 @@
                 <a class="nav-link text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors"
                     href="#ubicacion">Ubicación</a>
             </div>
-            <!-- Primary Action -->
-            <div>
+            
+            <!-- Primary Action & Mobile Menu Toggle -->
+            <div class="flex items-center gap-2 md:gap-4">
                 <button
-                    class="btn-modern bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md uppercase tracking-wide shadow-md">
+                    class="btn-modern bg-primary text-on-primary px-4 md:px-6 py-2 md:py-2.5 rounded-full font-label-md text-label-md uppercase tracking-wide shadow-md">
                     Sacar Turno
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden text-on-surface p-2 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors">
+                    <span class="material-symbols-outlined">menu</span>
                 </button>
             </div>
         </nav>
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-outline-variant px-4 py-2 shadow-lg absolute w-full">
+            <a class="block py-3 text-primary font-bold font-body-md border-b border-outline-variant/50 transition-colors" href="#home">Home</a>
+            <a class="block py-3 text-on-surface-variant font-body-md border-b border-outline-variant/50 hover:text-primary transition-colors" href="#nosotros">Sobre Nosotros</a>
+            <a class="block py-3 text-on-surface-variant font-body-md hover:text-primary transition-colors" href="#ubicacion">Ubicación</a>
+        </div>
     </header>
     <main>
         <!-- Hero Section -->
@@ -247,7 +278,8 @@
                 <div class="lg:col-span-6 relative h-[400px] md:h-[500px] fade-in-up delay-200">
                     <div
                         class="absolute inset-0 rounded-2xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition-transform duration-500">
-                        <img src="images/hero.png" alt="Laboratorio de Análisis Clínicos" class="w-full h-full object-cover" />
+                        <img src="images/hero.png" alt="Laboratorio de Análisis Clínicos"
+                            class="w-full h-full object-cover" />
                         <!-- Decorative clinical elements -->
                         <div
                             class="absolute top-4 right-4 w-24 h-24 border-t-4 border-r-4 border-white opacity-80 rounded-tr-lg">
@@ -268,11 +300,15 @@
                     <div class="lg:col-span-5 order-2 lg:order-1">
                         <div
                             class="aspect-[4/5] bg-white rounded-2xl clinical-shadow relative overflow-hidden group fade-in-up">
-                            <img src="images/bio.png" alt="Retrato Profesional" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            <img src="images/bio.png" alt="Retrato Profesional"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500">
+                            </div>
                             <div
                                 class="absolute bottom-6 left-6 right-6 text-on-primary p-4 rounded transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-                                <p class="font-headline-md text-headline-md text-white drop-shadow-md">Bioq. Juana Tapia Lamas</p>
+                                <p class="font-headline-md text-headline-md text-white drop-shadow-md">Bioq. Juana Tapia
+                                    Lamas</p>
                                 <p class="font-body-sm text-body-sm text-white/90">Matrícula Profesional 270</p>
                             </div>
                         </div>
@@ -330,9 +366,9 @@
                 <!-- Map Container -->
                 <div
                     class="lg:col-span-8 h-[450px] bg-surface-container rounded-xl overflow-hidden border border-outline-variant clinical-shadow">
-                    <iframe class="grayscale contrast-125" frameborder="0" height="100%" marginheight="0"
+                    <iframe class="w-full h-full" frameborder="0" height="100%" marginheight="0"
                         marginwidth="0" scrolling="no"
-                        src="https://maps.google.com/maps?q=Alberdi%20683%2C%20Barrio%20Obrero%2C%20Perico%2C%20Jujuy&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        src="https://maps.google.com/maps?q=Alberdi%20683%2C%20Perico%2C%20Jujuy&t=&z=16&ie=UTF8&iwloc=&output=embed"
                         width="100%"></iframe>
                 </div>
                 <!-- Hours & Info -->
@@ -443,6 +479,29 @@
             observer.observe(el);
         });
 
+        // Mobile Menu Toggle
+        const btnMenu = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (btnMenu && mobileMenu) {
+            btnMenu.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const icon = btnMenu.querySelector('.material-symbols-outlined');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.textContent = 'menu';
+                } else {
+                    icon.textContent = 'close';
+                }
+            });
+
+            // Close menu on link click
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    btnMenu.querySelector('.material-symbols-outlined').textContent = 'menu';
+                });
+            });
+        }
+
         // Highlight active nav link on scroll
         const sections = document.querySelectorAll("section[id]");
         window.addEventListener("scroll", () => {
@@ -451,7 +510,7 @@
                 const sectionHeight = current.offsetHeight;
                 const sectionTop = current.offsetTop - 100;
                 let sectionId = current.getAttribute("id");
-                
+
                 if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
                     document.querySelector(".nav-link[href*=" + sectionId + "]").classList.add("active");
                 } else {
