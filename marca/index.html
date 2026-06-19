@@ -45,7 +45,7 @@
       --t-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       background: var(--bg);
@@ -301,8 +301,12 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      padding: 4px;
+      padding: 8px;
       cursor: pointer;
+      background: none;
+      border: none;
+      outline: none;
+      z-index: 1100;
     }
 
     @media (min-width: 768px) { .hamburger { display: none; } }
@@ -310,25 +314,46 @@
     .hamburger span {
       display: block;
       width: 22px;
-      height: 1.5px;
+      height: 2px;
       background: var(--ink);
-      transition: var(--t-fast);
+      transition: var(--t);
+      transform-origin: center;
+    }
+
+    /* Transform to X when open */
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
     }
 
     /* Mobile menu */
     .mobile-menu {
-      display: none;
       position: fixed;
       inset: 0;
       background: var(--bg);
       z-index: 999;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 28px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-20px);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s;
     }
 
-    .mobile-menu.open { display: flex; }
+    .mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
 
     .mobile-menu a {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -340,29 +365,32 @@
 
     .mobile-menu a:hover { color: var(--ink-3); }
 
-    .mobile-close {
-      position: absolute;
-      top: 20px; right: 24px;
-      font-size: 24px;
-      background: none;
-      border: none;
-      color: var(--ink-3);
-      cursor: pointer;
-      line-height: 1;
-    }
-
     /* ===========================================
        HERO
     =========================================== */
     .hero {
-      padding-top: 120px;
-      padding-bottom: 80px;
+      padding-top: 100px;
+      padding-bottom: 64px;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       position: relative;
       overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+      .hero {
+        padding-top: 80px;
+        padding-bottom: 40px;
+        min-height: auto;
+      }
+      .hero-grid {
+        gap: 28px;
+      }
+      .hero-image-wrap {
+        display: none;
+      }
     }
 
     .hero-badge {
@@ -409,7 +437,7 @@
     }
 
     .hero-sub {
-      font-size: clamp(16px, 2vw, 19px);
+      font-size: clamp(15px, 4vw, 19px);
       color: var(--ink-3);
       max-width: 520px;
       line-height: 1.65;
@@ -1402,9 +1430,43 @@
     /* ===========================================
        RESPONSIVE HELPERS
     =========================================== */
-    @media (max-width: 640px) {
-      .hero-float-badge, .hero-float-badge-2 { display: none; }
+
+    /* Prevent any element from causing horizontal scroll */
+    @media (max-width: 767px) {
+      .hero-float-badge,
+      .hero-float-badge-2 { display: none; }
       .form-row { grid-template-columns: 1fr; }
+      .logos-bar { margin-top: 40px; }
+      /* Process step hover slide disabled on mobile */
+      .process-step:hover { transform: none; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .hero-actions .btn-cta,
+      .hero-actions .btn-cta-outline {
+        padding: 14px 24px;
+        font-size: 13px;
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+      }
+      .hero-title {
+        font-size: clamp(30px, 8vw, 42px);
+      }
+      .hero-sub {
+        font-size: 15px;
+        max-width: 100%;
+        word-break: break-word;
+        overflow-wrap: break-word;
+      }
+      /* Section paddings tighter on very small screens */
+      .section, .section-alt, .section-dark { padding: 72px 0; }
+      .book-section { padding: 72px 0; }
     }
 
     @media (min-width: 900px) {
@@ -1417,7 +1479,6 @@
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú móvil">
-    <button class="mobile-close" id="mobileClose" aria-label="Cerrar menú">✕</button>
     <a href="#proyectos" id="mm-1">Proyectos</a>
     <a href="#servicios" id="mm-2">Servicios</a>
     <a href="#sobre-mi" id="mm-3">Sobre Mí</a>
@@ -1444,7 +1505,6 @@
           <a href="#agenda" class="btn-cta" id="navCta" style="display:none;" aria-label="Agendar llamada 1:1">
             Agendar Llamada ↗
           </a>
-          <a href="#agenda" class="btn-cta" id="navCtaMobile" aria-label="Agendar llamada">Agendar</a>
           <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
             <span></span><span></span><span></span>
           </button>
@@ -2046,22 +2106,31 @@
     // ===========================================
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
-    const mobileClose = document.getElementById('mobileClose');
+
+    const toggleMenu = () => {
+      const isOpen = mobileMenu.classList.contains('open');
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    };
 
     const openMenu = () => {
       mobileMenu.classList.add('open');
+      hamburger.classList.add('open');
       hamburger.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
     };
 
     const closeMenu = () => {
       mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
       hamburger.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     };
 
-    hamburger.addEventListener('click', openMenu);
-    mobileClose.addEventListener('click', closeMenu);
+    hamburger.addEventListener('click', toggleMenu);
     mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 
     // ===========================================
@@ -2146,19 +2215,7 @@
       }, 4000);
     });
 
-    // ===========================================
-    // NAVBAR: hide navCtaMobile on desktop
-    // ===========================================
-    const navCtaMobile = document.getElementById('navCtaMobile');
-    const syncNavBtns = () => {
-      if (window.innerWidth >= 768) {
-        navCtaMobile.style.display = 'none';
-      } else {
-        navCtaMobile.style.display = 'inline-flex';
-      }
-    };
-    syncNavBtns();
-    window.addEventListener('resize', syncNavBtns, { passive: true });
+
   </script>
 </body>
 
